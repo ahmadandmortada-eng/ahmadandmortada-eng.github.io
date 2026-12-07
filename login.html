@@ -3,89 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="robots" content="noindex">
-<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/pfp.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shop.css">
-<title>Log in | Resemblanced</title>
+<title>Login | Resemblanced</title>
+<meta name="robots" content="noindex">
 </head>
 <body>
-<!--HEADER-->
-<header class="site-h"><div class="wrap hrow">
-  <a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32"><span>Resemblanced</span></a>
-  <button id="navBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
-  <nav class="nav" id="nav" aria-label="Main">
-    <a href="/browse" data-path="/browse">Shop</a>
-    <a href="/feedbacks" data-path="/feedbacks">Feedbacks</a>
-    <a href="/#faq">FAQ</a>
-    <a href="/#contact">Contact</a>
-    <a class="btn small" href="/account">Account</a>
-  </nav>
-</div></header>
-<!--/HEADER-->
-<main class="page wrap narrow">
-  <div class="page-h"><h1 id="title">Log in</h1><p class="sub" id="sub">Welcome back</p></div>
+<main class="wrap narrow">
+  <nav id="nav"></nav>
+  <h1 id="title">Login</h1>
+  <p class="sub" id="sub">Welcome back</p>
   <div class="panel">
-    <label for="email" style="margin-top:0">Email</label>
+    <div id="unBox" hidden>
+      <label for="uname">Username</label>
+      <input id="uname" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="note" style="margin-top:6px">3-20 letters, numbers or _ . Your page will be rassim.shop/yourname</p>
+    </div>
+    <label for="email">Email</label>
     <input id="email" type="email" autocomplete="username">
     <label for="pass">Password</label>
     <input id="pass" type="password" autocomplete="current-password" minlength="6">
-    <p style="margin-top:18px"><button class="btn block" id="go">Log in</button></p>
+    <p style="margin-top:18px"><button class="btn" id="go">Login</button></p>
     <p class="msg" id="msg"></p>
-    <p class="note" style="text-align:center"><a href="#" id="switch">New here? Create an account</a></p>
+    <p class="note"><a href="#" id="switch">New here? Create an account</a></p>
   </div>
+  <div id="foot"></div>
 </main>
-<!--FOOTER-->
-<footer class="site-f"><div class="wrap">
-  <div class="fcols">
-    <div><a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32"><span>Resemblanced</span></a>
-      <p style="margin-top:12px;max-width:300px">TikTok &amp; Instagram usernames, gift cards and digital products. Pay with Baridi Mob, Edahabia or crypto.</p></div>
-    <div><h4>Shop</h4><ul>
-      <li><a href="/browse?c=tiktok_username">TikTok usernames</a></li>
-      <li><a href="/browse?c=instagram_username">Instagram usernames</a></li>
-      <li><a href="/browse?c=gift_card">Gift cards</a></li>
-      <li><a href="/browse?c=digital_product">Digital products</a></li></ul></div>
-    <div><h4>Store</h4><ul>
-      <li><a href="/feedbacks">Customer feedbacks</a></li>
-      <li><a href="/#faq">FAQ</a></li>
-      <li><a href="/account">My orders</a></li>
-      <li><a href="/terms">Terms &amp; refunds</a></li></ul></div>
-    <div><h4>Contact</h4><ul>
-      <li><a href="https://www.instagram.com/_Shopixx_e9" target="_blank" rel="noopener">Instagram @_Shopixx_e9</a></li>
-      <li><a href="https://www.tiktok.com/@_Shopixx_e9" target="_blank" rel="noopener">TikTok @_Shopixx_e9</a></li>
-      <li><a href="#" data-copy="5tk">Discord: 5tk (copy)</a></li>
-      <li><a href="#" data-invite target="_blank" rel="noopener" hidden>Join our Discord server</a></li>
-      <li><a href="mailto:xfosto9@gmail.com">xfosto9@gmail.com</a></li></ul></div>
-  </div>
-  <div class="fbot"><span>&copy; 2026 Resemblanced. All rights reserved.</span><span>Baridi Mob &middot; Edahabia &middot; Crypto</span></div>
-</div></footer>
-<!--/FOOTER-->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/config.js"></script>
+<script src="/theme.js"></script>
 <script src="/shop.js"></script>
+<script>if (typeof Shop === 'undefined') addEventListener('DOMContentLoaded', () => { const e = document.getElementById('state') || document.getElementById('list') || document.getElementById('msg'); if (e) e.textContent = 'Error: shop.js did not load. Upload shop.js next to index.html on GitHub.'; });</script>
 <script>
   const $ = id => document.getElementById(id), { say } = Shop;
   let mode = 'in';
   const q = new URLSearchParams(location.search), nx = q.get('next');
   const dest = nx && /^\/[^\/\\]/.test(nx) ? nx : '/account';
   function setMode(m) {
-    mode = m; $('title').textContent = m === 'in' ? 'Log in' : 'Sign up'; $('sub').textContent = m === 'in' ? 'Welcome back' : 'Create your account';
-    $('go').textContent = m === 'in' ? 'Log in' : 'Create account';
-    $('switch').textContent = m === 'in' ? 'New here? Create an account' : 'Already have an account? Log in';
-    $('pass').autocomplete = m === 'in' ? 'current-password' : 'new-password'; say($('msg'), '');
+    mode = m; $('title').textContent = m === 'in' ? 'Login' : 'Sign up'; $('sub').textContent = m === 'in' ? 'Welcome back' : 'Create your account';
+    $('go').textContent = m === 'in' ? 'Login' : 'Create account';
+    $('switch').textContent = m === 'in' ? 'New here? Create an account' : 'Already have an account? Login';
+    $('pass').autocomplete = m === 'in' ? 'current-password' : 'new-password'; $('unBox').hidden = m === 'in'; say($('msg'), '');
   }
   $('switch').addEventListener('click', e => { e.preventDefault(); setMode(mode === 'in' ? 'up' : 'in'); });
   async function go() {
     if (!Shop.needClient($('msg'))) return;
     const email = $('email').value.trim(), password = $('pass').value;
     if (!email || password.length < 6) return say($('msg'), 'Enter your email and a password (6+ characters).', 'err');
+    const un = Shop.cleanUsername($('uname').value);
+    if (mode === 'up') {
+      if (!Shop.validUsername(un)) return say($('msg'), 'Choose a username: 3-20 letters, numbers or _ (some names are reserved).', 'err');
+      const { data: taken } = await sb.from('profiles_public').select('username').eq('username', un).maybeSingle();
+      if (taken) return say($('msg'), 'This username is already taken.', 'err');
+    }
     $('go').disabled = true; say($('msg'), '...');
-    const r = mode === 'in' ? await sb.auth.signInWithPassword({ email, password }) : await sb.auth.signUp({ email, password });
+    const r = mode === 'in' ? await sb.auth.signInWithPassword({ email, password }) : await sb.auth.signUp({ email, password, options: { data: { username: un } } });
     $('go').disabled = false;
     if (r.error) return say($('msg'), r.error.message, 'err');
     if (r.data.session) return location.replace(dest);
-    say($('msg'), 'Account created. Check your email to confirm it, then log in.', 'ok');
+    say($('msg'), 'Account created. Check your email to confirm it, then login.', 'ok');
   }
   $('go').addEventListener('click', go);
   $('pass').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
