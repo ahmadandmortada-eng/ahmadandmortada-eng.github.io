@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shop.css">
+<title>Your order | Resemblanced</title>
+</head>
+<body>
+<!--HEADER-->
+<header class="site-h"><div class="wrap hrow">
+  <a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32"><span>Resemblanced</span></a>
+  <button id="navBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="/browse" data-path="/browse">Shop</a>
+    <a href="/feedbacks" data-path="/feedbacks">Feedbacks</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/#contact">Contact</a>
+    <a class="btn small" href="/account">Account</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+<main class="page wrap narrow">
+  <div class="page-h"><h1>Your order</h1><p class="sub" id="sub"></p></div>
+  <p id="state" class="empty">Loading...</p>
+  <div id="view"></div>
+</main>
+<!--FOOTER-->
+<footer class="site-f"><div class="wrap">
+  <div class="fcols">
+    <div><a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32"><span>Resemblanced</span></a>
+      <p style="margin-top:12px;max-width:300px">TikTok &amp; Instagram usernames, gift cards and digital products. Pay with Baridi Mob, Edahabia or crypto.</p></div>
+    <div><h4>Shop</h4><ul>
+      <li><a href="/browse?c=tiktok_username">TikTok usernames</a></li>
+      <li><a href="/browse?c=instagram_username">Instagram usernames</a></li>
+      <li><a href="/browse?c=gift_card">Gift cards</a></li>
+      <li><a href="/browse?c=digital_product">Digital products</a></li></ul></div>
+    <div><h4>Store</h4><ul>
+      <li><a href="/feedbacks">Customer feedbacks</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="/account">My orders</a></li>
+      <li><a href="/terms">Terms &amp; refunds</a></li></ul></div>
+    <div><h4>Contact</h4><ul>
+      <li><a href="https://www.instagram.com/_Shopixx_e9" target="_blank" rel="noopener">Instagram @_Shopixx_e9</a></li>
+      <li><a href="https://www.tiktok.com/@_Shopixx_e9" target="_blank" rel="noopener">TikTok @_Shopixx_e9</a></li>
+      <li><a href="#" data-copy="5tk">Discord: 5tk (copy)</a></li>
+      <li><a href="#" data-invite target="_blank" rel="noopener" hidden>Join our Discord server</a></li>
+      <li><a href="mailto:xfosto9@gmail.com">xfosto9@gmail.com</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>&copy; 2026 Resemblanced. All rights reserved.</span><span>Baridi Mob &middot; Edahabia &middot; Crypto</span></div>
+</div></footer>
+<!--/FOOTER-->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/config.js"></script>
+<script src="/shop.js"></script>
+<script>
+  const $ = id => document.getElementById(id), { h, fmt, say } = Shop;
+  const q = new URLSearchParams(location.search);
+  const COINS = [['btc', 'Bitcoin (BTC)'], ['ltc', 'Litecoin (LTC)'], ['eth', 'Ethereum (ETH)'], ['sol', 'Solana (SOL)'], ['usdttrc20', 'USDT (TRC20)'], ['usdterc20', 'USDT (ERC20)'], ['bnbbsc', 'BNB (BEP20 / BSC)']];
+  const COIN_NAME = Object.fromEntries(COINS);
+  const NETWORK = { usdttrc20: 'TRON (TRC20)', usdterc20: 'Ethereum (ERC20)', bnbbsc: 'BNB Smart Chain (BEP20)', btc: 'Bitcoin', ltc: 'Litecoin', eth: 'Ethereum', sol: 'Solana' };
+  let order = null, settings = {}, chooser = false;
+  const view = () => $('view');
+  const fail = t => { $('state').hidden = false; $('state').textContent = t; $('state').className = 'msg err'; };
+  const kv = (k, v, copyable, text) => h('div', { class: 'kv' }, h('span', {}, k), copyable ? h('b', { class: 'mono' }, v, ' ', h('button', { class: 'btn alt small', onclick: e => Shop.copy(text ?? v, e.target) }, 'Copy')) : h('b', {}, v));
+  const H = t => h('h2', { class: 'sub-h' }, t);
+
+  async function render() {
+    $('state').hidden = true; $('sub').textContent = order.product_title + ' | ' + order.reference;
+    const box = h('div', { class: 'panel' });
+    box.append(kv('Item', order.product_title));
+    if (order.quantity > 1) box.append(kv('Quantity', '× ' + order.quantity));
+    if (order.discount_percent) box.append(kv('Promo ' + (order.promo_code || ''), '−' + order.discount_percent + '%'));
+    box.append(kv('Total', Shop.orderTotal(order)), kv('Reference', order.reference, true));
+    if (order.status === 'paid') {
+      const { data } = await sb.rpc('get_delivery', { p_order: order.id });
+      box.append(h('p', { class: 'msg ok', style: 'margin:14px 0 10px' }, 'Payment confirmed. Here is your order:'),
+        h('div', { class: 'pre' }, data || 'Your order is confirmed. The seller will send you the details shortly.'),
+        data ? h('p', { style: 'margin-top:12px' }, h('button', { class: 'btn alt small', onclick: e => Shop.copy(data, e.target) }, 'Copy')) : null);
+    } else if (['rejected', 'expired', 'cancelled'].includes(order.status)) {
+      box.append(h('p', { class: 'msg err' }, order.status === 'rejected' ? 'This payment was rejected. Contact us if you think this is a mistake.' : 'This order is no longer active.'),
+        h('p', { style: 'margin-top:14px' }, h('a', { class: 'btn', href: '/browse' }, 'Back to the shop')));
+    } else {
+      if (order.method === 'crypto') crypto(box); else manual(box);
+      if (order.status === 'pending' && !order.pay_address && !order.proof_path) {
+        const cm = h('p', { class: 'msg' });
+        box.append(h('p', { style: 'margin-top:18px' }, h('button', { class: 'btn danger small', onclick: async () => {
+          if (!confirm('Cancel this order?')) return;
+          const r = await sb.rpc('cancel_order', { p_order: order.id }); if (r.error) return say(cm, r.error.message, 'err'); await reload(true); } }, 'Cancel order')), cm);
+      }
+    }
+    view().replaceChildren(box);
+  }
+
+  function manual(box) {
+    const isCard = order.method === 'visa';
+    if (order.status === 'awaiting_review') {
+      return box.append(h('p', { class: 'msg ok' }, 'Receipt received. We are checking your payment. This page updates by itself.'), order.tx_ref ? kv('Transaction no.', order.tx_ref) : null);
+    }
+    if (isCard ? !(settings.visa_instructions || settings.visa_link) : !settings.rip) return box.append(h('p', { class: 'msg err' }, 'Payment details are not set up yet. Please contact us.'));
+    const file = h('input', { type: 'file', accept: 'image/*' }), tx = h('input', { type: 'text', placeholder: 'Transaction number (optional)' });
+    const msg = h('p', { class: 'msg' }), send = h('button', { class: 'btn brand' }, 'Send receipt');
+    send.addEventListener('click', async () => {
+      const f = file.files[0];
+      if (!f) return say(msg, 'Choose the screenshot of your receipt.', 'err');
+      if (!f.type.startsWith('image/') || f.size > 5 * 1024 * 1024) return say(msg, 'The receipt must be an image under 5 MB.', 'err');
+      send.disabled = true; say(msg, 'Uploading...');
+      const s = await Shop.session(), ext = (f.name.split('.').pop() || 'jpg').replace(/[^a-z0-9]/gi, '').slice(0, 5) || 'jpg';
+      const path = `${s.user.id}/${order.id}-${Date.now()}.${ext}`;
+      const up = await sb.storage.from('receipts').upload(path, f, { contentType: f.type });
+      if (up.error) { send.disabled = false; return say(msg, up.error.message, 'err'); }
+      const r = await sb.rpc('submit_proof', { p_order: order.id, p_path: path, p_tx: tx.value });
+      if (r.error) { send.disabled = false; return say(msg, r.error.message, 'err'); }
+      await reload(true);
+    });
+    const link = Shop.safeUrl(settings.visa_link || '');
+    const head = isCard ? [H('Pay by card (Visa / Mastercard)'),
+      settings.visa_instructions ? h('div', { class: 'pre', style: 'font-family:inherit;margin:8px 0' }, settings.visa_instructions) : null,
+      link ? h('p', { style: 'margin:12px 0' }, h('a', { class: 'btn brand', href: link, target: '_blank', rel: 'noopener' }, 'Open payment link')) : null,
+      kv('Exact amount', order.amount_usd != null ? Shop.usd(order.amount_usd) : fmt(order.amount_dzd)),
+      h('p', { class: 'note' }, 'Put the reference ' + order.reference + ' in the payment note if possible. After paying, upload a screenshot of the receipt. Never send your card number, CVV or password to us.')]
+    : [H('Pay with Baridi Mob / Edahabia'),
+      kv('Send to RIP', settings.rip, true), settings.rip_name ? kv('Account name', settings.rip_name) : null,
+      kv('Exact amount to send', fmt(order.amount_dzd)),
+      h('p', { class: 'note' }, 'Transfer the exact amount in DA, and put the reference ' + order.reference + ' in the note if the app allows it. Then upload the screenshot of the receipt.')];
+    box.append(...head,
+      h('label', {}, 'Receipt screenshot'), file, h('label', {}, 'Transaction number'), tx, h('p', { style: 'margin-top:16px' }, send), msg);
+  }
+
+  function crypto(box) {
+    const msg = h('p', { class: 'msg' });
+    if (order.pay_address && !chooser) {
+      const st = order.provider_status || 'waiting';
+      const label = { waiting: 'Waiting for your payment...', confirming: 'Payment seen on the network, confirming...', confirmed: 'Confirmed, finishing...', sending: 'Finishing...', partially_paid: 'Partial payment received. Please send the remaining amount or contact us.', failed: 'Payment failed.', expired: 'Payment expired.' }[st] || st;
+      return box.append(H('Pay with ' + (COIN_NAME[order.crypto_currency] || order.crypto_currency)),
+        kv('Send exactly', order.pay_amount + ' ' + (order.crypto_currency || '').toUpperCase().replace('TRC20', '').replace('ERC20', '').replace('BSC', ''), true, String(order.pay_amount)),
+        kv('To address', order.pay_address, true), kv('Network', NETWORK[order.crypto_currency] || '-'),
+        h('p', { class: 'msg', style: 'margin-top:14px' }, label),
+        h('p', { class: 'note' }, 'Send only on the network shown above, with the exact amount. Your order is confirmed automatically once the payment arrives. You can keep this page open or come back from your account.'),
+        h('p', { style: 'margin-top:14px' }, h('button', { class: 'btn alt small', onclick: () => { chooser = true; render(); } }, 'Use another currency')));
+    }
+    const pick = COINS.map(([k, t]) => h('button', { class: 'opt', onclick: async () => {
+      [...pick].forEach(b => b.disabled = true); say(msg, 'Creating the payment address...');
+      const { data, error } = await sb.functions.invoke('crypto-create', { body: { order_id: order.id, pay_currency: k } });
+      if (error || (data && data.error)) { [...pick].forEach(b => b.disabled = false); let m = (data && data.error) || error.message; try { if (error.context) m = (await error.context.json()).error || m; } catch (_) {} return say(msg, m, 'err'); }
+      chooser = false; await reload(true);
+    } }, t));
+    box.append(H('Choose a currency'), h('div', { class: 'opts' }, pick), msg);
+  }
+
+  async function reload(force) {
+    const { data } = await sb.from('orders').select('*').eq('id', order.id).maybeSingle();
+    if (!data) return;
+    const changed = force || data.status !== order.status || data.provider_status !== order.provider_status;
+    order = data; if (changed) render();
+  }
+
+  async function main() {
+    if (!Shop.needClient($('state'))) return;
+    const s = await Shop.session();
+    if (!s) return location.replace('/login?next=' + encodeURIComponent(location.pathname + location.search));
+    const id = q.get('id') || q.get('o');
+    if (!id) return location.replace('/account');
+    settings = await Shop.settings();
+    const { data, error } = await sb.from('orders').select('*').eq('id', id).maybeSingle();
+    if (error || !data) return fail('Order not found.');
+    order = data; await render();
+    setInterval(() => { if (!document.hidden && ['pending', 'awaiting_review'].includes(order.status)) reload(false); }, 6000);
+  }
+  main().catch(e => fail('Error: ' + e.message));
+</script>
+</body>
+</html>

@@ -3,44 +3,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title>Feedbacks | Resemblance</title>
-<meta name="description" content="Customer feedbacks and reviews for Resemblance: gift cards, TikTok and Instagram usernames and digital products.">
-<link rel="canonical" href="https://rassim.shop/feedbacks">
-<link rel="icon" href="/pfp.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Customer Feedbacks &amp; Reviews | Resemblanced</title>
+<meta name="description" content="Read feedback from Resemblanced customers who bought TikTok and Instagram usernames, gift cards and digital products.">
+<meta name="keywords" content="Resemblanced feedbacks, Resemblanced reviews, customer reviews, trusted username shop, trusted gift card shop, تقييمات, آراء العملاء, avis clients">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/feedbacks">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Resemblanced">
+<meta property="og:title" content="Customer feedbacks | Resemblanced">
+<meta property="og:description" content="What our customers say about Resemblanced.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/feedbacks">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/logo-512.png">
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shop.css">
 </head>
 <body>
-<main class="wrap narrow">
-  <nav id="nav"></nav>
-  <h1>Feedbacks</h1>
-  <p class="sub" id="sub">What our customers say</p>
+<!--HEADER-->
+<header class="site-h"><div class="wrap hrow">
+  <a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32"><span>Resemblanced</span></a>
+  <button id="navBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="/browse" data-path="/browse">Shop</a>
+    <a href="/feedbacks" data-path="/feedbacks">Feedbacks</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/#contact">Contact</a>
+    <a class="btn small" href="/account">Account</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+<main class="page wrap">
+  <div class="page-h"><h1>Feedbacks</h1><p class="sub">What our customers say</p></div>
+  <div class="score" id="score" hidden></div>
   <p id="state" class="empty">Loading...</p>
-  <div class="panel" id="list" hidden></div>
-  <div id="foot"></div>
+  <div class="fbgrid" id="grid"></div>
 </main>
+<!--FOOTER-->
+<footer class="site-f"><div class="wrap">
+  <div class="fcols">
+    <div><a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32"><span>Resemblanced</span></a>
+      <p style="margin-top:12px;max-width:300px">TikTok &amp; Instagram usernames, gift cards and digital products. Pay with Baridi Mob, Edahabia or crypto.</p></div>
+    <div><h4>Shop</h4><ul>
+      <li><a href="/browse?c=tiktok_username">TikTok usernames</a></li>
+      <li><a href="/browse?c=instagram_username">Instagram usernames</a></li>
+      <li><a href="/browse?c=gift_card">Gift cards</a></li>
+      <li><a href="/browse?c=digital_product">Digital products</a></li></ul></div>
+    <div><h4>Store</h4><ul>
+      <li><a href="/feedbacks">Customer feedbacks</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="/account">My orders</a></li>
+      <li><a href="/terms">Terms &amp; refunds</a></li></ul></div>
+    <div><h4>Contact</h4><ul>
+      <li><a href="https://www.instagram.com/_Shopixx_e9" target="_blank" rel="noopener">Instagram @_Shopixx_e9</a></li>
+      <li><a href="https://www.tiktok.com/@_Shopixx_e9" target="_blank" rel="noopener">TikTok @_Shopixx_e9</a></li>
+      <li><a href="#" data-copy="5tk">Discord: 5tk (copy)</a></li>
+      <li><a href="#" data-invite target="_blank" rel="noopener" hidden>Join our Discord server</a></li>
+      <li><a href="mailto:xfosto9@gmail.com">xfosto9@gmail.com</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>&copy; 2026 Resemblanced. All rights reserved.</span><span>Baridi Mob &middot; Edahabia &middot; Crypto</span></div>
+</div></footer>
+<!--/FOOTER-->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/config.js"></script>
-<script src="/theme.js"></script>
 <script src="/shop.js"></script>
-<script>if (typeof Shop === 'undefined') addEventListener('DOMContentLoaded', () => { const e = document.getElementById('state'); if (e) e.textContent = 'Error: shop.js did not load. Upload shop.js next to index.html on GitHub.'; });</script>
 <script>
   const $ = id => document.getElementById(id), { h } = Shop;
   (async () => {
     if (!Shop.needClient($('state'))) return;
-    const { data, error } = await sb.from('feedbacks_public').select('*').order('created_at', { ascending: false }).limit(200);
-    if (error) { $('state').textContent = 'Could not load feedbacks: ' + error.message; return; }
-    if (!data.length) { $('state').textContent = 'No feedbacks yet.'; return; }
-    const avg = data.reduce((a, r) => a + r.rating, 0) / data.length;
-    $('sub').replaceChildren(h('span', { class: 'stars' }, Shop.stars(Math.round(avg))), ' ' + avg.toFixed(1) + ' / 5 from ' + data.length + ' feedback' + (data.length > 1 ? 's' : ''));
-    $('state').hidden = true; $('list').hidden = false;
-    $('list').replaceChildren(...data.map(r => h('div', { class: 'rev' },
-      h('div', { class: 'who' }, h('b', {}, r.author, r.verified ? h('span', { class: 'vpill' }, 'Verified purchase') : null), h('span', { class: 'stars' }, Shop.stars(r.rating))),
-      h('p', {}, r.comment),
-      h('p', { class: 'c', style: 'color:var(--muted);font-style:italic;font-size:.95rem' }, [r.product_title, Shop.dt(r.created_at)].filter(Boolean).join(' | ')))));
-  })().catch(e => { $('state').textContent = 'Error: ' + e.message; });
+    const { data, error } = await sb.from('feedbacks').select('*').eq('is_visible', true).order('created_at', { ascending: false }).limit(200);
+    if (error) return Shop.say($('state'), 'Could not load feedbacks: ' + error.message, 'err');
+    $('state').hidden = data.length > 0;
+    if (!data.length) $('state').textContent = 'No feedbacks yet.';
+    else {
+      const avg = data.reduce((a, x) => a + x.rating, 0) / data.length;
+      $('score').hidden = false;
+      $('score').replaceChildren(h('b', {}, avg.toFixed(1)), h('div', { class: 'stars' }, Shop.stars(Math.round(avg))), h('div', { class: 'sub' }, 'Based on ' + data.length + ' feedback' + (data.length > 1 ? 's' : '')));
+    }
+    $('grid').replaceChildren(...data.map(x => h('div', { class: 'fb' }, h('div', { class: 'stars', 'aria-label': x.rating + ' out of 5' }, Shop.stars(x.rating)),
+      h('p', {}, x.comment), h('div', { class: 'who' }, x.author), h('div', { class: 'c' }, [x.product, Shop.day(x.created_at)].filter(Boolean).join(' · ')))));
+  })().catch(e => Shop.say($('state'), 'Error: ' + e.message, 'err'));
 </script>
 </body>
 </html>

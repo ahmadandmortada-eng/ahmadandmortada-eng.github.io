@@ -3,166 +3,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>404 | Resemblanced</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shop.css">
+<!--SEO:START-->
+<title>Product | Resemblanced</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="/pfp.png">
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<script>
-  /* a path like /ali might be a customer profile: keep the page hidden until we know */
-  if (/^\/@?[A-Za-z0-9_]{3,20}\/?$/.test(location.pathname)) {
-    document.documentElement.classList.add('probe');
-    setTimeout(() => document.documentElement.classList.remove('probe'), 4000);
-  }
-</script>
-<style>
-  html.probe main { visibility:hidden; }
-  :root {
-    --accent: hsl(0 0% 82%);
-    --glow: hsl(0 0% 82% / .5);
-    --bg-center: hsl(0 0% 9%);
-    --bg-edge: #050505;
-    --text:#ece7e7; --muted:#9a9090;
-  }
-  * { box-sizing:border-box; margin:0; }
-  html { height:100%; background:var(--bg-edge); -webkit-text-size-adjust:100%; overscroll-behavior:none; }
-  body {
-    min-height:100%; min-height:100dvh;
-    background: radial-gradient(ellipse at 50% 35%, var(--bg-center) 0%, var(--bg-edge) 70%) fixed;
-    color: var(--text);
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    display:flex; align-items:center; justify-content:center; text-align:center;
-    padding:max(24px,env(safe-area-inset-top,0px)) 24px max(24px,env(safe-area-inset-bottom,0px));
-    overflow-x:hidden; -webkit-tap-highlight-color:transparent;
-  }
-  #fx { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
-  main { position:relative; z-index:1; width:100%; max-width:380px; margin:auto; }
-
-  .pfp {
-    width:clamp(108px,32vw,148px); height:clamp(108px,32vw,148px); border-radius:50%; object-fit:cover;
-    background:#111; display:block; margin:0 auto 22px;
-    border:2px solid var(--accent);
-    box-shadow: 0 0 0 6px var(--bg-edge), 0 0 0 7px var(--accent), 0 0 40px var(--glow);
-    animation: pulse 5s ease-in-out infinite;
-  }
-  @keyframes pulse { 50% { box-shadow: 0 0 0 6px var(--bg-edge), 0 0 0 7px var(--accent), 0 0 75px var(--glow); } }
-
-  h1 { font-family:"UnifrakturCook","Times New Roman",serif; font-size:clamp(2.6rem,12vw,3.4rem); font-weight:700; letter-spacing:.02em; text-shadow:0 0 22px var(--glow); }
-  .bio { font-size:clamp(1rem,4vw,1.15rem); line-height:1.7; font-style:normal; color:var(--muted); margin:8px 0 30px; line-height:1.5; }
-
-  .ret {
-    display:inline-block; min-width:130px; padding:14px 30px; border-radius:999px;
-    color:var(--text); font-size:1.2rem; font-style:normal; text-decoration:none;
-    border:1px solid color-mix(in srgb, var(--accent) 35%, #222);
-    background:rgba(0,0,0,.55);
-    transition: color .2s, border-color .2s, box-shadow .2s, transform .2s;
-  }
-  .ret:hover { color:#fff; border-color:var(--accent); box-shadow:0 0 22px var(--glow); transform:translateY(-3px); }
-  a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-
-  @media (max-height:560px) { .pfp { width:84px; height:84px; margin-bottom:12px; } .bio { margin-bottom:16px; } }
-  @media (prefers-reduced-motion: reduce) { .pfp { animation:none; } .ret, body { transition:none; } }
-</style>
+<!--SEO:END-->
 </head>
 <body>
-<canvas id="fx"></canvas>
-
-<main>
-  <img class="pfp" id="pfp" src="/pfp.png" alt="">
-  <h1>404</h1>
-  <p class="bio">Page not found</p>
-  <a class="ret" href="/">Return</a>
+<!--HEADER-->
+<header class="site-h"><div class="wrap hrow">
+  <a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32"><span>Resemblanced</span></a>
+  <button id="navBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="/browse" data-path="/browse">Shop</a>
+    <a href="/feedbacks" data-path="/feedbacks">Feedbacks</a>
+    <a href="/#faq">FAQ</a>
+    <a href="/#contact">Contact</a>
+    <a class="btn small" href="/account">Account</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+<main class="page wrap">
+  <!--NOSCRIPT--><!--/NOSCRIPT-->
+  <p id="state" class="empty">Loading...</p>
+  <div id="view" hidden></div>
 </main>
-
-<script>
-  /* ---------- Color from the photo (same as the main page) ---------- */
-  let hue = 0, sat = 0, lit = 82;
-  const root = document.documentElement.style;
-
-  function applyColor() {
-    root.setProperty('--accent', `hsl(${hue} ${sat}% ${lit}%)`);
-    root.setProperty('--glow', `hsl(${hue} ${sat}% ${lit}% / .5)`);
-    root.setProperty('--bg-center', `hsl(${hue} ${Math.round(sat * .55)}% 11%)`);
-    root.setProperty('--bg-edge', `hsl(${hue} ${Math.round(sat * .4)}% 3%)`);
-    root.setProperty('--text', `hsl(${hue} 25% 92%)`);
-    root.setProperty('--muted', `hsl(${hue} 12% 62%)`);
-    const tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.content = `hsl(${hue} ${Math.round(sat * .4)}% 3%)`;
-  }
-
-  function dominantColor(img) {
-    const c = document.createElement('canvas');
-    c.width = c.height = 40;
-    const ctx = c.getContext('2d');
-    ctx.drawImage(img, 0, 0, 40, 40);
-    const d = ctx.getImageData(0, 0, 40, 40).data;
-    const bins = Array.from({ length: 12 }, () => ({ w: 0, h: 0 }));
-    for (let i = 0; i < d.length; i += 4) {
-      const r = d[i] / 255, g = d[i+1] / 255, b = d[i+2] / 255;
-      const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, df = max - min;
-      if (df < .12 || l < .12 || l > .9) continue;
-      const s = df / (1 - Math.abs(2 * l - 1));
-      let h = max === r ? ((g - b) / df) % 6 : max === g ? (b - r) / df + 2 : (r - g) / df + 4;
-      h = (h * 60 + 360) % 360;
-      const bin = bins[Math.floor(h / 30)];
-      bin.w += s; bin.h += h * s;
-    }
-    const best = bins.reduce((a, b) => (b.w > a.w ? b : a));
-    if (best.w === 0) return null;
-    return Math.round(best.h / best.w);
-  }
-
-  const pfp = document.getElementById('pfp');
-  function readPfp() {
-    try { const h = dominantColor(pfp); if (h !== null) { hue = h; sat = 70; lit = 52; } else { sat = 0; lit = 82; } } catch (e) {}
-    applyColor();
-  }
-  applyColor();
-  pfp.complete ? readPfp() : pfp.addEventListener('load', readPfp);
-
-  /* ---------- Embers ---------- */
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const cv = document.getElementById('fx'), x = cv.getContext('2d');
-    let W, H, parts = [];
-    const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
-    size(); addEventListener('resize', size);
-    const mk = (init) => ({
-      x: Math.random() * W, y: init ? Math.random() * H : H + 10,
-      r: Math.random() * 1.8 + .5, v: Math.random() * .5 + .2,
-      drift: Math.random() * .6 - .3, a: Math.random() * .6 + .2
-    });
-    for (let i = 0; i < (innerWidth < 600 ? 30 : 55); i++) parts.push(mk(true));
-    (function loop() {
-      x.clearRect(0, 0, W, H);
-      const col = getComputedStyle(document.documentElement).getPropertyValue('--accent');
-      parts.forEach((p, i) => {
-        p.y -= p.v; p.x += p.drift;
-        if (p.y < -10) parts[i] = mk(false);
-        x.globalAlpha = p.a * (p.y / H);
-        x.fillStyle = col;
-        x.shadowColor = col; x.shadowBlur = 8;
-        x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
-      });
-      requestAnimationFrame(loop);
-    })();
-  }
-</script>
+<!--FOOTER-->
+<footer class="site-f"><div class="wrap">
+  <div class="fcols">
+    <div><a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32"><span>Resemblanced</span></a>
+      <p style="margin-top:12px;max-width:300px">TikTok &amp; Instagram usernames, gift cards and digital products. Pay with Baridi Mob, Edahabia or crypto.</p></div>
+    <div><h4>Shop</h4><ul>
+      <li><a href="/browse?c=tiktok_username">TikTok usernames</a></li>
+      <li><a href="/browse?c=instagram_username">Instagram usernames</a></li>
+      <li><a href="/browse?c=gift_card">Gift cards</a></li>
+      <li><a href="/browse?c=digital_product">Digital products</a></li></ul></div>
+    <div><h4>Store</h4><ul>
+      <li><a href="/feedbacks">Customer feedbacks</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="/account">My orders</a></li>
+      <li><a href="/terms">Terms &amp; refunds</a></li></ul></div>
+    <div><h4>Contact</h4><ul>
+      <li><a href="https://www.instagram.com/_Shopixx_e9" target="_blank" rel="noopener">Instagram @_Shopixx_e9</a></li>
+      <li><a href="https://www.tiktok.com/@_Shopixx_e9" target="_blank" rel="noopener">TikTok @_Shopixx_e9</a></li>
+      <li><a href="#" data-copy="5tk">Discord: 5tk (copy)</a></li>
+      <li><a href="#" data-invite target="_blank" rel="noopener" hidden>Join our Discord server</a></li>
+      <li><a href="mailto:xfosto9@gmail.com">xfosto9@gmail.com</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>&copy; 2026 Resemblanced. All rights reserved.</span><span>Baridi Mob &middot; Edahabia &middot; Crypto</span></div>
+</div></footer>
+<!--/FOOTER-->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/config.js"></script>
 <script src="/shop.js"></script>
-<script src="/profile-view.js"></script>
 <script>
-  /* rassim.shop/<username> shows that customer's profile; rassim.shop/user opens your own profile */
-  (async () => {
-    try {
-      const seg = decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g, '');
-      if (seg.toLowerCase() === 'user') return location.replace('/profile');
-      if (typeof Shop === 'undefined' || !window.sbReady) return;
-      const name = Shop.cleanUsername(seg);
-      if (Shop.validUsername(name)) await ProfileView.render(document.querySelector('main'), name);
-    } catch (e) { /* keep the normal 404 page */ }
-    finally { document.documentElement.classList.remove('probe'); }
-  })();
+  /* Works for /product/<slug>, /product?s=<slug> and /product?id=<uuid>. The same file is also the 404 page. */
+  const $ = id => document.getElementById(id), { h, fmt, usd, say } = Shop;
+  const q = new URLSearchParams(location.search);
+  const pm = location.pathname.match(/^\/product\/([^\/]+)\/?$/);
+  const slug = pm ? decodeURIComponent(pm[1]) : q.get('s'), pid = q.get('id') || q.get('p');
+  const METHODS = { baridimob: ['Baridi Mob / Edahabia card', 'Transfer to our RIP, then upload your receipt'], visa: ['Card (Visa / Mastercard)', 'Pay by card, then upload your receipt'], crypto: ['Crypto', 'BTC, LTC, ETH, SOL, USDT, BNB (confirmed automatically)'] };
+  let P, rate = 0, qty = 1, pct = 0, applied = '', method = null, els = {};
+
+  const notFound = () => { $('state').hidden = false; $('state').className = 'empty';
+    $('state').replaceChildren(h('h1', {}, 'Page not found'), h('p', { class: 'sub' }, 'This page or product does not exist or is no longer available.'), h('p', { style: 'margin-top:18px' }, h('a', { class: 'btn', href: '/browse' }, 'Browse the shop')));
+    Shop.setMeta({ title: 'Page not found | Resemblanced', robots: 'noindex' }); };
+
+  function calc() {
+    const k = 100 - pct;
+    if (P.currency === 'USD') { const c = Math.round(Number(P.price_usd) * 100); return { gross: c * qty / 100, net: Math.ceil(c * qty * k / 100) / 100 }; }
+    const g = Number(P.price_dzd) * qty; return { gross: g, net: Math.ceil(g * k / 100) };
+  }
+  const approx = net => !rate ? '' : P.currency === 'USD' ? '≈ ' + fmt(Math.ceil(net * rate)) : '≈ ' + usd(Math.ceil(net / rate * 100) / 100);
+
+  function refresh() {
+    const c = calc(), cur = P.currency;
+    const rows = [h('div', { class: 'kv' }, h('span', {}, 'Price'), h('b', {}, Shop.showPrice(P) + (qty > 1 ? '  ×  ' + qty : '')))];
+    if (pct) rows.push(h('div', { class: 'kv' }, h('span', {}, 'Promo ' + applied + ' (−' + pct + '%)'), h('b', {}, '−' + Shop.money(c.gross - c.net, cur))));
+    rows.push(h('div', { class: 'kv tot' }, h('span', {}, 'Total'), h('b', {}, Shop.money(c.net, cur))));
+    if (approx(c.net)) rows.push(h('p', { class: 'note', style: 'margin-top:4px;text-align:right' }, approx(c.net) + ' · the final amount is confirmed when you create the order'));
+    els.sum.replaceChildren(...rows);
+    els.minus.disabled = qty <= P.min_qty; els.plus.disabled = qty >= P.available;
+  }
+  function setQty(v) {
+    v = parseInt(v, 10); if (!Number.isFinite(v)) v = P.min_qty;
+    qty = Math.max(P.min_qty, Math.min(P.available, v)); els.qty.value = qty; refresh();
+  }
+
+  function build() {
+    const p = P, ok = p.available > 0 && p.available >= p.min_qty;
+    const methods = (p.pay_methods || []).filter(m => METHODS[m]); method = methods[0];
+    const btns = methods.map(k => h('button', { type: 'button', class: 'opt' + (k === method ? ' on' : ''), onclick: () => { method = k; btns.forEach((b, i) => b.classList.toggle('on', methods[i] === k)); } }, METHODS[k][0], h('small', {}, METHODS[k][1])));
+    els.qty = h('input', { type: 'number', min: p.min_qty, max: p.available, value: qty, inputmode: 'numeric', 'aria-label': 'Quantity' });
+    els.minus = h('button', { type: 'button', class: 'btn alt', 'aria-label': 'Less', onclick: () => setQty(qty - 1) }, '−');
+    els.plus = h('button', { type: 'button', class: 'btn alt', 'aria-label': 'More', onclick: () => setQty(qty + 1) }, '+');
+    els.qty.addEventListener('change', () => setQty(els.qty.value));
+    els.sum = h('div', { class: 'sum' });
+    const code = h('input', { type: 'text', placeholder: 'Promo code', autocomplete: 'off', 'aria-label': 'Promo code' });
+    const pmsg = h('p', { class: 'msg' }), msg = h('p', { class: 'msg' });
+    const apply = h('button', { type: 'button', class: 'btn alt' }, 'Apply');
+    apply.addEventListener('click', async () => {
+      const v = code.value.trim(); if (!v) { pct = 0; applied = ''; say(pmsg, ''); return refresh(); }
+      apply.disabled = true; const { data, error } = await sb.rpc('check_promo', { p_code: v }); apply.disabled = false;
+      if (error || !data) { pct = 0; applied = ''; say(pmsg, 'This promo code is not valid.', 'err'); }
+      else { pct = data; applied = v.toUpperCase(); say(pmsg, 'Promo code applied: ' + data + '% off.', 'ok'); }
+      refresh();
+    });
+    const go = h('button', { type: 'button', class: 'btn brand block' }, 'Continue to payment');
+    go.addEventListener('click', async () => {
+      const s = await Shop.session();
+      if (!s) return location.assign('/login?next=' + encodeURIComponent(location.pathname + location.search));
+      go.disabled = true; say(msg, 'Creating your order...');
+      const { data, error } = await sb.rpc('create_order', { p_product: p.id, p_method: method, p_qty: qty, p_promo: applied || null });
+      if (error) { go.disabled = false; return say(msg, error.message, 'err'); }
+      location.assign(Shop.orderUrl(data.id));
+    });
+    const info = [h('span', { class: 'pill ok', style: 'margin:0' }, ok ? p.available + ' available' : 'Sold out')];
+    if (p.sold) info.push(h('span', { class: 'pill', style: 'margin-left:6px' }, p.sold + ' sold'));
+    if (p.min_qty > 1) info.push(h('span', { class: 'pill warn', style: 'margin-left:6px' }, 'Minimum order: ' + p.min_qty));
+    const d = p.details || {};
+    $('view').replaceChildren(
+      h('div', { class: 'crumbs' }, h('a', { href: '/browse' }, 'Shop'), ' / ', h('a', { href: '/browse?c=' + p.category }, Shop.LABEL[p.category] || p.category)),
+      h('div', { class: 'pgrid' },
+        h('div', {}, h('img', { class: 'hero-img', src: Shop.productImage(p), alt: p.title, referrerpolicy: 'no-referrer' }),
+          p.description ? h('p', { style: 'margin-top:18px;white-space:pre-line;overflow-wrap:anywhere' }, p.description) : null,
+          d.region && !(p.description || '').includes(d.region) ? h('p', { class: 'note' }, 'Region: ' + d.region) : null),
+        h('div', {}, h('span', { class: 'tag', style: 'color:var(--brand);font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase' }, Shop.LABEL[p.category] || ''),
+          h('h1', { style: 'font-size:clamp(1.6rem,4vw,2.1rem);overflow-wrap:anywhere;margin-top:4px' }, p.title),
+          h('div', { class: 'pprice' }, Shop.showPrice(p)), h('div', {}, info),
+          ok ? h('div', { class: 'panel', style: 'margin-top:20px' },
+            h('label', { style: 'margin-top:0' }, p.min_qty > 1 ? 'Quantity (minimum ' + p.min_qty + ')' : 'Quantity'), h('div', { class: 'qty' }, els.minus, els.qty, els.plus),
+            h('label', {}, 'Promo code'), h('div', { class: 'promo' }, code, apply), pmsg,
+            h('label', {}, 'Payment method'), h('div', { class: 'opts' }, btns),
+            els.sum, h('p', { style: 'margin-top:18px' }, go), msg)
+          : h('div', { class: 'panel', style: 'margin-top:20px' }, h('p', { class: 'msg err', style: 'margin:0' }, p.available > 0 ? 'Only ' + p.available + ' left and the minimum order is ' + p.min_qty + '.' : 'This item is sold out.'),
+              h('p', { style: 'margin-top:14px' }, h('a', { class: 'btn', href: '/browse' }, 'Back to the shop'))),
+          h('p', { style: 'margin-top:14px' }, h('button', { class: 'btn alt small', onclick: e => Shop.copy(location.origin + Shop.productUrl(p), e.target) }, 'Copy link')))));
+    $('state').hidden = true; $('view').hidden = false;
+    if (ok) setQty(qty);
+  }
+
+  async function main() {
+    if (!slug && !pid) return notFound();
+    if (!Shop.needClient($('state'))) return;
+    let qy = sb.from('products_public').select('*'); qy = slug ? qy.eq('slug', slug) : qy.eq('id', pid);
+    const { data: p, error } = await qy.maybeSingle();
+    if (error || !p) return notFound();
+    const st = await Shop.settings(); rate = Number(st.dzd_per_usd) || 0;
+    P = p; qty = Math.max(1, p.min_qty);
+    if (p.slug && location.protocol.startsWith('http') && !pm) history.replaceState(null, '', '/product/' + encodeURIComponent(p.slug));
+    const url = location.origin + Shop.productUrl(p), img = Shop.safeUrl(p.image_url) || location.origin + '/logo-512.png', desc = Shop.productDescription(p);
+    Shop.setMeta({ title: p.title + ' | Buy ' + (Shop.LABEL[p.category] || 'product') + ' | Resemblanced', description: desc, keywords: p.title + ', ' + Shop.KEYWORDS[p.category] + ', Resemblanced, Baridi Mob, Edahabia, crypto', image: img, url, robots: 'index, follow',
+      jsonld: { '@context': 'https://schema.org', '@type': 'Product', name: p.title, description: desc, image: img, category: Shop.LABEL[p.category], url,
+        offers: { '@type': 'Offer', url, price: Shop.priceOf(p), priceCurrency: p.currency === 'USD' ? 'USD' : 'DZD', availability: p.available > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', itemCondition: 'https://schema.org/NewCondition' } } });
+    build();
+  }
+  main().catch(e => { $('state').hidden = false; $('state').textContent = 'Error: ' + e.message; });
 </script>
 </body>
 </html>
