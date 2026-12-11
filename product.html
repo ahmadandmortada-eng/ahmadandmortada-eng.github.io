@@ -4,10 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Product | Resemblance</title>
+<title>Product | Resemblance shop</title>
 <meta name="description" content="Buy digital products, gift cards and usernames at Resemblance.">
 <meta property="og:type" content="product">
-<link rel="icon" href="/pfp.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" onerror="document.documentElement.classList.add('noicons')">
@@ -27,7 +29,7 @@
 <script>if (typeof Shop === 'undefined') addEventListener('DOMContentLoaded', () => { const e = document.getElementById('state'); if (e) e.textContent = 'Error: shop.js did not load. Upload shop.js next to index.html on GitHub.'; });</script>
 <script>
   const $ = id => document.getElementById(id), { h, money, say, LABEL } = Shop;
-  const MLAB = { baridimob: ['Baridi Mob / Edahabia card', 'Transfer to our RIP, then upload your receipt'], crypto: ['Crypto', 'BTC, LTC, ETH, SOL, USDT, BNB (confirmed automatically)'] };
+  const MLAB = { baridimob: ['Baridi Mob', 'Transfer to our RIP, then upload your receipt'], crypto: ['Crypto', 'BTC, LTC, ETH, SOL, USDT, BNB (confirmed automatically)'] };
   let p = null, pct = 0, promo = '', method = null;
   const fail = t => { $('state').hidden = false; $('state').textContent = t; $('state').className = 'msg err'; };
 
@@ -99,11 +101,11 @@
   }
 
   function seo() {
-    const desc = Shop.clip(p.description || ('Buy ' + p.title + ' (' + (LABEL[p.category] || 'digital product') + ') at Resemblance. Pay with Baridi Mob, Edahabia or crypto. Secure checkout and fast delivery.'), 158);
+    const desc = Shop.clip(p.description || ('Buy ' + p.title + ' (' + (LABEL[p.category] || 'digital product') + ') at Resemblance. Pay with Baridi Mob or crypto. Secure checkout and fast delivery.'), 158);
     const img = p.image_url && Shop.safeUrl(p.image_url);
-    Shop.setMeta({ title: p.title + ' | Resemblance', desc, path: '/product?p=' + encodeURIComponent(p.slug || p.id), image: img || undefined });
+    Shop.setMeta({ title: p.title + ' | Resemblance shop', desc, path: '/product?p=' + encodeURIComponent(p.slug || p.id), image: img || undefined });
     Shop.jsonLd({ '@context': 'https://schema.org', '@type': 'Product', name: p.title, description: desc, category: LABEL[p.category],
-      image: img || Shop.SITE + '/pfp.png', brand: { '@type': 'Brand', name: 'Resemblance' },
+      image: img || Shop.SITE + '/og-image.png', brand: { '@type': 'Brand', name: 'Resemblance shop' },
       offers: { '@type': 'Offer', price: Number(p.price), priceCurrency: p.currency === 'USD' ? 'USD' : 'DZD', url: Shop.SITE + '/product?p=' + encodeURIComponent(p.slug || p.id),
                 availability: p.available > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' } });
   }

@@ -78,8 +78,8 @@
     meta('meta[property="og:title"]', { property: 'og:title', content: title });
     meta('meta[property="og:description"]', { property: 'og:description', content: desc });
     meta('meta[property="og:url"]', { property: 'og:url', content: url });
-    meta('meta[property="og:image"]', { property: 'og:image', content: image || SITE + '/pfp.png' });
-    meta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary' });
+    meta('meta[property="og:image"]', { property: 'og:image', content: image || SITE + '/og-image.png' });
+    meta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' });
   }
   function jsonLd(obj) { const e = document.createElement('script'); e.type = 'application/ld+json'; e.textContent = JSON.stringify(obj); document.head.append(e); }
 

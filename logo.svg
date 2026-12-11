@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="24" fill="#0b1220"/><path d="M32 78 V22 H54 a17 17 0 0 1 0 34 H32 M52 56 L70 78" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,1)"/><circle cx="76" cy="26" r="6" fill="#2456f5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1c1c1e"/><stop offset="1" stop-color="#050505"/></radialGradient>
+    <linearGradient id="sv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9b9bd"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#d4d4d8" stroke-width="6" opacity=".9"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#d4d4d8" stroke-width="1.5" opacity=".45"/>
+  <path transform="translate(90.70 422.18) scale(0.19947 -0.19947)" d="M36 220Q311 475 311 816Q311 1011 217 1244Q156 1270 50 1270Q46 1270 42 1270L375 1535Q532 1435 584 1277L772 1535Q1155 1336 1389 1216Q1120 1074 1024 1022Q1097 857 1166.5 691.5Q1236 526 1319 367Q1360 287 1461 267Q1375 207 1288.5 148.5Q1202 90 1116 31Q932 494 706 932Q776 977 846.0 1023.5Q916 1070 987 1116Q854 1192 700 1285L605 1155Q606 1139 606 1123Q606 831 329 391L595 301Q618 293 656.0 293.0Q694 293 757 310L516 31Z" fill="#8a8a90" opacity="0.55"/>
+  <path transform="translate(106.70 412.18) scale(0.19947 -0.19947)" d="M36 220Q311 475 311 816Q311 1011 217 1244Q156 1270 50 1270Q46 1270 42 1270L375 1535Q532 1435 584 1277L772 1535Q1155 1336 1389 1216Q1120 1074 1024 1022Q1097 857 1166.5 691.5Q1236 526 1319 367Q1360 287 1461 267Q1375 207 1288.5 148.5Q1202 90 1116 31Q932 494 706 932Q776 977 846.0 1023.5Q916 1070 987 1116Q854 1192 700 1285L605 1155Q606 1139 606 1123Q606 831 329 391L595 301Q618 293 656.0 293.0Q694 293 757 310L516 31Z" fill="url(#sv)" opacity="1"/>
+</svg>

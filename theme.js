@@ -1,4 +1,4 @@
-/* Takes the accent color from pfp.png, same as the main page */
+/* Takes the accent color from logo.png, same as the main page */
 (function () {
   const root = document.documentElement.style;
   let hue = 0, sat = 0, lit = 82;
@@ -32,5 +32,5 @@
   apply();
   const img = new Image();
   img.onload = () => { try { const h = dominant(img); if (h !== null) { hue = h; sat = 70; lit = 52; } } catch (e) {} apply(); };
-  img.src = '/pfp.png';
+  img.src = '/logo.png';
 })();

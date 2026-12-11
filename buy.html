@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex">
-<link rel="icon" href="/pfp.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shop.css">
-<title>Checkout | Resemblanced</title>
+<title>Checkout | Resemblance shop</title>
 </head>
 <body>
 <main class="wrap narrow">
@@ -99,7 +101,7 @@
       if (r.error) { send.disabled = false; return say(msg, r.error.message, 'err'); }
       await reload(true);
     });
-    put(box, h('h2', { style: 'font-size:1.4rem;margin:22px 0 6px' }, 'Pay with Baridi Mob / Edahabia'),
+    put(box, h('h2', { style: 'font-size:1.4rem;margin:22px 0 6px' }, 'Pay with Baridi Mob'),
       kv('Send to RIP', settings.rip, true), settings.rip_name ? kv('Account name', settings.rip_name) : null,
       kv('Exact amount', fmt(order.amount_dzd)),
       h('p', { class: 'note' }, 'Transfer the exact amount, and put the reference ' + order.reference + ' in the note if the app allows it. Then upload the screenshot of the receipt.'),
